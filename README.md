@@ -2,11 +2,13 @@
 
 **Author:** Taniya Chakraborty · B.Tech Biotechnology, Amity University Kolkata
 
+![Python](https://img.shields.io/badge/Python-3.11+-3776AB?logo=python&logoColor=white) ![Jupyter](https://img.shields.io/badge/Jupyter-notebook-F37626?logo=jupyter&logoColor=white) ![LC-MS](https://img.shields.io/badge/LC--MS-untargeted%20metabolomics-2F855A) ![Data](https://img.shields.io/badge/data-Metabolomics%20Workbench%20ST005095-1F3864) ![License](https://img.shields.io/badge/code-MIT-lightgrey)
+
 Re-analysis of public untargeted LC-MS data to find which **rice leaf metabolites change under cadmium (Cd) stress**,
 using Metabolomics Workbench study **ST005095** (Project `PR003281`). Reproducible Python workflow: data audit →
 zero handling and log2 transform → PCA → Welch's *t*-test with Benjamini–Hochberg FDR → volcano plot, heatmap, box plots → biological interpretation.
 
-![Volcano plot](results/figures/phase4_volcano_plot.png)
+![Analysis workflow](docs/workflow.png)
 
 ## Why this project
 I work on **arsenic stress in rice** in a plant biotechnology lab (G.E.N.O.M.E Lab, Amity Kolkata). Cadmium is another
@@ -31,6 +33,12 @@ toxic heavy metal that rice takes up, so this dataset lets me study the metaboli
   - **Phenylpropanoid / flavonoid metabolism:** many caffeic / cinnamic acid derivatives and flavonoid-type compounds re-arranged (antioxidant and metal-binding defence).
   - **Nucleotide metabolism:** adenylosuccinic acid **11.5× up**, inosine 1.7× up, ureidosuccinic acid ~**72× down**.
 
+### Pathway view
+![What changed in rice leaves under cadmium](docs/biology_map.png)
+
+### Volcano plot
+![Volcano plot](results/figures/phase4_volcano_plot.png)
+
 ## Limitations (read before trusting the numbers)
 - Only **3 vs 3 plants**: low statistical power; the Mann–Whitney *U* check cannot reach significance at this size (smallest possible *p* = 0.1), so all hits are **candidates**, not confirmed markers.
 - Many metabolite names are automatic matches without MS/MS confirmation or pathway IDs.
@@ -39,6 +47,7 @@ toxic heavy metal that rice takes up, so this dataset lets me study the metaboli
 
 ## Repository structure
 ```text
+├── docs/                                          # README diagrams (workflow, pathway map)
 ├── notebooks/ST005095_rice_cadmium_analysis.ipynb  # full analysis with explanations and figures
 ├── scripts/download_data.py                       # downloads the ST005095 mwTab file from Metabolomics Workbench
 ├── results/
