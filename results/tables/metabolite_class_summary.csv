@@ -1,3 +1,3 @@
-metabolite_class,total_tested,significant,up_in_t2dm,down_in_t2dm,median_log2fc_sig,pct_significant
+metabolite_class,total_tested,significant,up_in_cd,down_in_cd,median_log2fc_sig,pct_significant
 RP-NEG Metabolites (AN008670),1094,210,155,55,0.682,19.2
-RP-POS Metabolites (AN008669),1289,159,103,56,0.694,12.3
+RP-POS Metabolites (AN008669),1288,159,103,56,0.694,12.3
